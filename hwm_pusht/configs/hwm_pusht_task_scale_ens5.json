@@ -1,0 +1,70 @@
+{
+  "name": "hwm_pusht_task_scale_ens5",
+  "note": "Level 2 at the full task's time scale, as hwm_univtac's hwm_task_scale: 3 waypoints over segments of 2 to 16 decisions, and a level-2 horizon of 8 that shrinks by one every 5 decisions, so the first plan spans about the longest task (33 decisions). Everything else as hwm_pusht_ens5. The flat and expert-subgoal controls do not depend on level 2; they run with hwm_pusht_ens5.",
+  "level2_model": {
+    "macro_dim": 4,
+    "waypoints": 3,
+    "min_segment": 2,
+    "max_segment": 16,
+    "predictor_width": 768,
+    "predictor_depth": 4,
+    "encoder_width": 128,
+    "encoder_depth": 2,
+    "encoder_heads": 4,
+    "buffer_size": 4096,
+    "ensemble": 5,
+    "proprio_dim": 4,
+    "action_dim": 10
+  },
+  "level2_training": {
+    "steps": 20000,
+    "batch_size": 768,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 500,
+    "final_lr_fraction": 0.1,
+    "grad_clip": 1.0,
+    "validate_every": 1000,
+    "validation_segments": 20000,
+    "log_every": 100,
+    "seed": 0
+  },
+  "planner": {
+    "level2": {
+      "horizon": 8,
+      "decrease_every": 5,
+      "min_horizon": 1,
+      "samples": 1200,
+      "iterations": 20,
+      "elites": 10,
+      "std_momentum": 0.9
+    },
+    "level1": {
+      "horizon": 5,
+      "samples": 1200,
+      "iterations": 20,
+      "elites": 10,
+      "std_momentum": 0.8
+    },
+    "clip_to_demonstrations": true,
+    "proprio_cost_weight": 0.0,
+    "budget": 35,
+    "seed": 0
+  },
+  "controls": {
+    "flat": {
+      "horizon": 15,
+      "samples": 1000,
+      "iterations": 20,
+      "elites": 20,
+      "std_momentum": 0.0
+    },
+    "expert_subgoal": {
+      "lookahead": 5
+    }
+  },
+  "task_tag": "dinowm_val",
+  "evaluation_methods": [
+    "hwm"
+  ]
+}

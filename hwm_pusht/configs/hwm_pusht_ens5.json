@@ -1,0 +1,72 @@
+{
+  "name": "hwm_pusht_ens5",
+  "note": "Level 2 on the Push-T level 1 with the paper's Push-T settings: 5 waypoints over segments of 25 to 70 environment steps (5 to 14 decisions); five predictors that differ only in their initial weights, shared action encoder. Planner: the paper's CEM rows for its farthest Push-T goal (75 steps), replanning every decision; full tasks with a budget of 35 decisions.",
+  "level2_model": {
+    "macro_dim": 4,
+    "waypoints": 5,
+    "min_segment": 5,
+    "max_segment": 14,
+    "predictor_width": 768,
+    "predictor_depth": 4,
+    "encoder_width": 128,
+    "encoder_depth": 2,
+    "encoder_heads": 4,
+    "buffer_size": 4096,
+    "ensemble": 5,
+    "proprio_dim": 4,
+    "action_dim": 10
+  },
+  "level2_training": {
+    "steps": 20000,
+    "batch_size": 768,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "warmup_steps": 500,
+    "final_lr_fraction": 0.1,
+    "grad_clip": 1.0,
+    "validate_every": 1000,
+    "validation_segments": 20000,
+    "log_every": 100,
+    "seed": 0
+  },
+  "planner": {
+    "level2": {
+      "horizon": 5,
+      "decrease_every": null,
+      "min_horizon": 1,
+      "samples": 1200,
+      "iterations": 20,
+      "elites": 10,
+      "std_momentum": 0.9
+    },
+    "level1": {
+      "horizon": 5,
+      "samples": 1200,
+      "iterations": 20,
+      "elites": 10,
+      "std_momentum": 0.8
+    },
+    "clip_to_demonstrations": true,
+    "proprio_cost_weight": 0.0,
+    "budget": 35,
+    "seed": 0
+  },
+  "controls": {
+    "flat": {
+      "horizon": 15,
+      "samples": 1000,
+      "iterations": 20,
+      "elites": 20,
+      "std_momentum": 0.0
+    },
+    "expert_subgoal": {
+      "lookahead": 5
+    }
+  },
+  "task_tag": "dinowm_val",
+  "evaluation_methods": [
+    "hwm",
+    "flat",
+    "expert_subgoal"
+  ]
+}

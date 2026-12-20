@@ -1,0 +1,12 @@
+{
+  "machine": "spark",
+  "episodes_root": "/home/ninghan/data/pusht/episodes",
+  "models_root": "/home/ninghan/data/pusht/models",
+  "experiments_root": "/home/ninghan/data/pusht/experiments",
+  "hwm_root": "/home/ninghan/data/pusht/hwm",
+  "wm_dagger_root": "/home/ninghan/workspace/wm-dagger",
+  "hwm_checkout": "/home/ninghan/workspace/HWM_PLDM",
+  "pretrained": {
+    "vision": "/home/ninghan/data/univtac51/models/pretrained/resnet18-f37072fd.pth"
+  }
+}

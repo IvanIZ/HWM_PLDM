@@ -1,0 +1,9 @@
+{
+  "machine": "laptop",
+  "episodes_root": "/home/ninghan/data/pusht/episodes_clean",
+  "models_root": "/home/ninghan/data/pusht/models",
+  "experiments_root": "/home/ninghan/data/pusht/experiments",
+  "hwm_root": "/home/ninghan/data/pusht/hwm",
+  "wm_dagger_root": "/home/ninghan/wm-project/wm-dagger",
+  "hwm_checkout": "/home/ninghan/wm-project/HWM_PLDM"
+}

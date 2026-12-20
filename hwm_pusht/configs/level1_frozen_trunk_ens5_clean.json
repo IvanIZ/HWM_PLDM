@@ -1,0 +1,45 @@
+{
+  "task": "pusht",
+  "split": "dinowm_clean",
+  "seed": 0,
+  "model_cfg": {
+    "version": "pusht-v2",
+    "image_hw": [224, 224],
+    "projector_hidden_dim": 2048,
+    "predictor_hidden_width": 512,
+    "predictor_depth": 3,
+    "aux_hidden": 256,
+    "ensemble": 5
+  },
+  "objective": {
+    "sigreg_weight": 0.005,
+    "straighten_weight": 0.0,
+    "sigreg_knots": 17,
+    "sigreg_num_proj": 1024,
+    "lambda_pose": 0.0060741,
+    "huber_beta": 1.0,
+    "pose_unit_px": 20.0,
+    "pose_unit_rad": 0.35
+  },
+  "trainer": {
+    "batch_size": 100,
+    "learning_rates": {
+      "new_modules": 5e-05
+    },
+    "weight_decay": 0.001,
+    "grad_clip": 1.0,
+    "warmup_steps": 500,
+    "schedule_steps": 20000,
+    "final_lr_fraction": 0.1,
+    "bf16": true,
+    "prefetch": 4,
+    "log_every": 50,
+    "validation_steps": [1000, 2000, 4000, 6000, 8000, 10000, 12000, 14000, 16000, 18000, 20000],
+    "export_every": 5000,
+    "long_rollout_horizon": 15,
+    "long_rollout_batch_size": 50,
+    "selection_metric": "pred_loss",
+    "aux_selection_metric": "aux_rollout_score",
+    "cudnn_benchmark": true
+  }
+}
